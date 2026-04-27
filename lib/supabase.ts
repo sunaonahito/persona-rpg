@@ -1,14 +1,11 @@
-import { createClient } from "@supabase/supabase-js";
+import { createClient, SupabaseClient } from "@supabase/supabase-js";
 
-// Public client — anon key, safe to use in Client Components and Server Components.
-export const supabaseClient = createClient(
-  process.env.NEXT_PUBLIC_SUPABASE_URL!,
-  process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!
-);
+const url = process.env.NEXT_PUBLIC_SUPABASE_URL ?? "";
+const anon = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ?? "";
+const service = process.env.SUPABASE_SERVICE_ROLE_KEY ?? "";
 
-// Admin client — service role key, bypasses RLS.
-// SERVER SIDE ONLY. Never import this in Client Components.
-export const supabaseAdmin = createClient(
-  process.env.NEXT_PUBLIC_SUPABASE_URL!,
-  process.env.SUPABASE_SERVICE_ROLE_KEY!
-);
+export const supabaseClient: SupabaseClient | null =
+  url && anon ? createClient(url, anon) : null;
+
+export const supabaseAdmin: SupabaseClient | null =
+  url && service ? createClient(url, service) : null;
